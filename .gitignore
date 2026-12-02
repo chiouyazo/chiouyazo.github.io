@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Blazor static output
+src/Homepage/output/
+bin/
+obj/

@@ -1,0 +1,154 @@
+@page "/"
+@using Homepage.Models
+@using Homepage.Services
+@inject ProfileService Svc
+
+@{
+    Profile profile = Svc.Profile;
+}
+
+<PageTitle>@profile.Name</PageTitle>
+<HeadContent>
+    <meta name="description" content="@profile.Role, @profile.Location." />
+</HeadContent>
+
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-12 px-6 py-12">
+
+    @* Hero *@
+    <section class="flex flex-col gap-6">
+        <div class="flex items-center gap-4">
+            <Avatar Src="@profile.ImageUrl" Alt="@profile.Name" Class="h-16 w-16" />
+            <div class="flex flex-col gap-1">
+                <h1 class="text-4xl font-bold tracking-tight">@profile.Name</h1>
+                <p class="text-muted-foreground">@profile.Role · @profile.Age · @profile.Location</p>
+            </div>
+        </div>
+
+        <p class="text-muted-foreground">@profile.Bio</p>
+
+        <div class="flex flex-col gap-2">
+            @foreach (List<string> group in profile.Stack)
+            {
+                <div class="flex flex-wrap gap-2">
+                    @foreach (string tech in group)
+                    {
+                        <Badge Variant="BadgeVariant.Secondary">@tech</Badge>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="flex gap-2">
+            @foreach (ProfileLink link in profile.Links)
+            {
+                <a href="@link.Url" target="_blank" rel="noopener" title="@link.Label"><Avatar Src="@link.ImageUrl" Alt="@link.Label" Class="p-2" /></a>
+            }
+        </div>
+    </section>
+
+    @* Projects *@
+    <section class="flex flex-col gap-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Projects</h2>
+
+        <div class="grid gap-4 md:grid-cols-2">
+            @foreach (Project p in profile.Projects.Where(p => p.Featured))
+            {
+                <a href="@p.Url" target="_blank" rel="noopener">
+                    <Card Class="flex h-full flex-col transition-colors hover:bg-accent">
+                        <CardHeader>
+                            @if (p.Category is not null)
+                            {
+                                <p class="text-xs font-semibold uppercase tracking-widest text-muted-foreground">@p.Category</p>
+                            }
+                            @if (p.Logo is not null)
+                            {
+                                <img src="@p.Logo" alt="@p.Name" class="h-16 w-auto self-start" />
+                            }
+                            else
+                            {
+                                <div class="flex items-center gap-3">
+                                    @if (p.Icon is not null)
+                                    {
+                                        <img src="@p.Icon" alt="" class="h-12 w-12 rounded-lg" />
+                                    }
+                                    <CardTitle>@p.Name</CardTitle>
+                                </div>
+                            }
+                        </CardHeader>
+                        <CardContent Class="flex flex-1 flex-col gap-2">
+                            <p class="text-sm leading-relaxed text-muted-foreground">@p.Description</p>
+                            @if (p.Highlight is not null)
+                            {
+                                <p class="text-sm font-medium">@p.Highlight</p>
+                            }
+                        </CardContent>
+                        <CardFooter Class="flex-wrap gap-2">
+                            @foreach (string tag in p.Tags)
+                            {
+                                <Badge Variant="BadgeVariant.Secondary">@tag</Badge>
+                            }
+                            <span class="ml-auto text-muted-foreground">→</span>
+                        </CardFooter>
+                    </Card>
+                </a>
+            }
+        </div>
+
+        <div class="flex flex-col gap-2">
+            @foreach (Project p in profile.Projects.Where(p => !p.Featured))
+            {
+                <a href="@p.Url" target="_blank" rel="noopener">
+                    <Item Class="hover:bg-accent">
+                        @if (p.Icon is not null)
+                        {
+                            <ItemMedia Variant="ItemMediaVariant.Image" Class="h-12 w-12">
+                                <img src="@p.Icon" alt="" class="h-full w-full" />
+                            </ItemMedia>
+                        }
+                        <ItemContent>
+                            <ItemTitle Class="text-base">@p.Name</ItemTitle>
+                            <ItemDescription Class="line-clamp-none">@p.Description</ItemDescription>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                @foreach (string tag in p.Tags)
+                                {
+                                    <Badge Variant="BadgeVariant.Secondary">@tag</Badge>
+                                }
+                            </div>
+                        </ItemContent>
+                        <ItemActions>
+                            <span class="text-muted-foreground">→</span>
+                        </ItemActions>
+                    </Item>
+                </a>
+            }
+        </div>
+    </section>
+
+
+    @* Experience *@
+    <section class="flex flex-col gap-4">
+        <h2 class="text-2xl font-semibold tracking-tight">Experience</h2>
+
+        <ItemGroup>
+            @foreach (Job job in profile.Experience)
+            {
+                <Item Class="items-start">
+                    <ItemMedia Variant="ItemMediaVariant.Image" Class="h-12 w-12 bg-white p-1">
+                        <img src="@job.Logo" alt="" class="h-full w-full object-contain" />
+                    </ItemMedia>
+                    <ItemContent>
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div class="flex flex-col gap-1">
+                                <ItemTitle Class="text-base">@job.Role</ItemTitle>
+                                <ItemDescription Class="line-clamp-none">@job.Company</ItemDescription>
+                            </div>
+                            <Badge Variant="BadgeVariant.Outline" Class="whitespace-nowrap">@job.Period</Badge>
+                        </div>
+                        <p class="pt-1 text-sm leading-relaxed">@job.Description</p>
+                    </ItemContent>
+                </Item>
+            }
+        </ItemGroup>
+    </section>
+
+</div>

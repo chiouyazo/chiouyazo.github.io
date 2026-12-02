@@ -1,0 +1,218 @@
+{
+  "name": "Max-Leon Ernst",
+  "imageUrl": "https://github.com/chiouyazo.png",
+  "birthYear": 2007,
+  "birthMonth": 9,
+  "location": "Near Düsseldorf, Germany",
+  "role": "C# Software & DevOps Engineer",
+  "bio": "I like building clean desktop interfaces and tools that automate tedious work.",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/chiouyazo",
+      "imageUrl": "https://github.com/github.png"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/max-leon-ernst/",
+      "imageUrl": "https://github.com/linkedin.png"
+    },
+    {
+      "label": "Steam",
+      "url": "https://store.steampowered.com/app/4071050/Papered/",
+      "imageUrl": "https://store.steampowered.com/favicon.ico"
+    }
+  ],
+  "stack": [
+    [
+      "C#",
+      "SQL"
+    ],
+    [
+      ".NET Core",
+      ".NET Framework",
+      "ASP.NET Core",
+      "WPF",
+      "WinForms",
+      "Avalonia",
+      "Entity Framework",
+      "ReactiveUI",
+      "CommunityToolkit.Mvvm",
+      "WebAssembly",
+      "Autofac"
+    ],
+    [
+      "Azure",
+      "Azure Functions",
+      "Docker",
+      "Portainer",
+      "Nexus OSS",
+      "Ubuntu",
+      "Raspberry Pi"
+    ],
+    [
+      "Git",
+      "Bitbucket",
+      "JIRA",
+      "Confluence",
+      "SQL Server",
+      "Serilog",
+      "Selenium",
+      "DevExpress"
+    ],
+    [
+      "OpenAI",
+      "Anthropic Claude",
+      "Ollama",
+      "OpenCV"
+    ],
+    [
+      "OOP",
+      "MVVM",
+      "IoC",
+      "WebSockets"
+    ]
+  ],
+  "projects": [
+    {
+      "name": "StorkDrop",
+      "url": "https://github.com/chiouyazo/StorkDrop",
+      "featured": true,
+      "category": "Open Source · GitHub",
+      "icon": "img/stork_icon_256.png",
+      "description": "Manifest-driven software deployment for servers and workstations. Browse, install, and update software from Nexus OSS registries, with a WPF marketplace UI and CLI support.",
+      "highlight": "Used in production by midsized companies!",
+      "tags": [
+        "C#",
+        ".NET",
+        "WPF"
+      ]
+    },
+    {
+      "name": "VM Manager",
+      "url": "https://github.com/chiouyazo/VmManager",
+      "featured": true,
+      "category": "Open Source · GitHub",
+      "icon": "img/VmManager256.png",
+      "description": "ASP based HyperV and Proxmox wrapper with remote agents and a secured RDP proxy to enable easy VM Template and VM management as well as secure connections behind a firewall.",
+      "tags": [
+        "C#",
+        "WPF",
+        "Blazor",
+        "ASP.NET",
+        "WMI"
+      ]
+    },
+    {
+      "name": "ConfigForge",
+      "url": "https://github.com/chiouyazo/ConfigForge",
+      "featured": true,
+      "category": "Open Source · GitHub",
+      "icon": "img/configforge.svg",
+      "description": "Automatically generates highly customizable configuration UIs from a C# DTO, configurable through attributes or by hand. Plugin-capable for integrating custom controls and fully JsonForms compatible.",
+      "tags": [
+        "C#",
+        ".NET",
+        "ASP.NET",
+        "Blazor",
+        "JsonForms"
+      ]
+    },
+    {
+      "name": "Papered",
+      "url": "https://store.steampowered.com/app/4071050/Papered/",
+      "featured": true,
+      "category": "Game · Steam",
+      "logo": "img/PaperedLogo.png",
+      "description": "A fast-paced first-person arena hack-and-slash set inside a living sketchbook. Fight paper enemies, collect fragments, and build your run.",
+      "tags": [
+        "Unity",
+        "C#"
+      ]
+    },
+    {
+      "name": "CloudEventSink",
+      "url": "https://github.com/chiouyazo/CloudEventSink",
+      "icon": "img/cloudeventsink.svg",
+      "description": "CloudEvent sink that stores incoming events in a PostgreSQL database and surfaces them through a highly customizable graphical query designer and dashboards, including endpoint and secrets management.",
+      "tags": [
+        "C#",
+        "ASP.NET",
+        "PostgreSQL",
+        "CloudEvents"
+      ]
+    },
+    {
+      "name": "CodeStripper",
+      "url": "https://github.com/chiouyazo/CodeStripper",
+      "icon": "img/codestripper.svg",
+      "description": "Roslyn-based tool that produces stripped copies of C# source, keeping the public API surface, signatures, and documentation while removing method bodies and internal logic. The stripped tree still compiles and works as reference context for writing integration tests against a contract.",
+      "tags": [
+        "C#",
+        ".NET",
+        "Roslyn"
+      ]
+    },
+    {
+      "name": "NetFxProxy",
+      "url": "https://github.com/chiouyazo/NetFxProxy",
+      "icon": "img/netfxproxy.svg",
+      "description": "Bridges legacy .NET Framework 4.8 assemblies into modern .NET 10 applications inside a single process, hosting both runtimes side by side through a C++/CLI bridge. Generates matching proxy types and transparently marshals calls without separate processes or IPC.",
+      "tags": [
+        "C#",
+        "C++/CLI",
+        ".NET 10",
+        ".NET Framework"
+      ]
+    },
+    {
+      "name": "ForgeBoard",
+      "url": "https://github.com/chiouyazo/ForgeBoard",
+      "icon": "img/logo256.png",
+      "description": "HashiCorp Packer wrapper to construct build instructions via a web-based build wizard, a step template library, and fully automated build chaining.",
+      "tags": [
+        "C#",
+        "UNO",
+        "ASP.NET",
+        "HashiCorp Packer"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "C# Software & DevOps Engineer",
+      "company": "creativITy GmbH · Full-time · Hybrid, Mettmann",
+      "period": "Aug 2025 – Present",
+      "logo": "https://creativity-gmbh.imgbolt.de/media/3b/48/68/1680266132/creativity_logo.svg",
+      "description": ".NET Framework and .NET Core Plugin and connector development for ERP Systems. DevOps & infrastructure development + management for automated testing, automatic VM provisioning, automatic release deployment."
+    },
+    {
+      "role": "Founder & Engineer",
+      "company": "AutoTF · Self-employed · Remote",
+      "period": "Aug 2024 – Aug 2025",
+      "logo": "https://avatars.githubusercontent.com/u/181200666?s=200&v=4",
+      "description": "Led development of train automation systems for the German market. Full ownership across system architecture, embedded development, cloud engineering, and sales partnerships with railway operators."
+    },
+    {
+      "role": "Fullstack C# Software Engineer",
+      "company": "empower · Apprenticeship · Cologne, Hybrid",
+      "period": "Aug 2023 – Oct 2024",
+      "logo": "https://www.empowersuite.com/hubfs/Marketing/Logos/empower%20Logos/svg%20colour/empower%20with%20claim%20be%20your%20best.svg",
+      "description": "Fullstack development of the empower AI Assistant."
+    },
+    {
+      "role": "Software Developer",
+      "company": "empower · Internship · Cologne, on-site",
+      "period": "Feb – Mar 2023",
+      "logo": "https://www.empowersuite.com/hubfs/Marketing/Logos/empower%20Logos/svg%20colour/empower%20with%20claim%20be%20your%20best.svg",
+      "description": "Software development internship."
+    },
+    {
+      "role": "System Administrator",
+      "company": "Stadt Schwelm · Internship · Schwelm, on-site",
+      "period": "Mar 2022",
+      "logo": "https://www.schwelm.de/typo3conf/ext/configschwelm/Resources/Public/Images/wappen.png",
+      "description": "3-week school internship as IT systems integrator."
+    }
+  ]
+}

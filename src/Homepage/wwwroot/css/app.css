@@ -1,0 +1,29 @@
+/*
+ * ShadCn.Blazor ships a precompiled Tailwind build (theme.css) that only contains
+ * the utility classes the component library itself uses. The few standard Tailwind
+ * utilities below are used in the pages but missing from theme.css, so they are
+ * defined here with the exact same names/values Tailwind v4 would generate.
+ * Must be loaded AFTER theme.css.
+ */
+@layer utilities {
+    .self-start { align-self: flex-start; }
+    .gap-6 { gap: calc(var(--spacing) * 6); }
+    .gap-12 { gap: calc(var(--spacing) * 12); }
+    .py-12 { padding-block: calc(var(--spacing) * 12); }
+    .pt-1 { padding-top: calc(var(--spacing) * 1); }
+    .bg-white { background-color: var(--color-white); }
+    .object-contain { object-fit: contain; }
+    .uppercase { text-transform: uppercase; }
+    .leading-relaxed { --tw-leading: var(--leading-relaxed); line-height: var(--leading-relaxed); }
+    .line-clamp-none { -webkit-line-clamp: unset; -webkit-box-orient: horizontal; display: block; overflow: visible; }
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+}
+
+h1:focus {
+    outline: none;
+}

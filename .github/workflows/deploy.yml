@@ -19,15 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          dotnet-version: 10.0.x
+
+      - name: Generate static site
+        working-directory: src/Homepage
+        run: dotnet run -c Release --no-launch-profile --environment Production
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: src/Homepage/output
 
   deploy:
     needs: build
